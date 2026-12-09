@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b36">
+<title>SDGs: 내일의 지구를 구하라!</title>
+<style>
+:root{--ink:#17313a;--muted:#668087;--paper:#f4f8f5;--green:#2c8b69;--mint:#dff3e9;--gold:#f4c65e;--line:#dce8e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Pretendard","Noto Sans KR",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}.hero{background:radial-gradient(circle at 82% 20%,#2c7569 0 10%,transparent 32%),linear-gradient(130deg,#102b36,#1b4c50 65%,#26745f);color:white;padding:34px 22px 28px;overflow:hidden}
+.wrap{max-width:1050px;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c9e5da;font-size:13px;font-weight:700;letter-spacing:.08em}.pill{border:1px solid #ffffff44;border-radius:30px;padding:7px 12px}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.08;margin:26px 0 12px;letter-spacing:-.05em}.hero p{max-width:590px;color:#d9ece5;line-height:1.7;margin:0}.hero-bottom{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.stat{background:#ffffff16;border:1px solid #ffffff24;border-radius:14px;padding:11px 15px;min-width:125px}.stat b{display:block;font-size:20px;color:#fff}.stat span{font-size:11px;color:#c9e5da}
+main{max-width:1050px;margin:26px auto;padding:0 18px 60px}.dashboard{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;margin-bottom:22px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 24px #163b2c08}.panel h2{font-size:16px;margin:0 0 12px}.progress-line{height:10px;background:#eaf1ed;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#47b98a,#c4d96d);transition:width .35s}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:9px}.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meter{background:#f5f9f6;border-radius:12px;padding:10px}.meter b{font-size:20px;display:block}.meter small{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 2px 13px}.section-head h2{font-size:21px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mission{border:1px solid var(--line);background:white;border-radius:15px;padding:13px;text-align:left;min-height:112px;transition:.18s;position:relative;color:var(--ink)}.mission:hover{transform:translateY(-2px);box-shadow:0 8px 18px #193d2b12}.mission.active{border:2px solid var(--green);background:#f0faf4}.mission.done{background:#eaf6ef;border-color:#b9ddc8}.mission:disabled{cursor:default}.mission .num{font-size:11px;color:var(--muted);font-weight:800}.mission .emoji{font-size:24px;display:block;margin:7px 0}.mission strong{font-size:13px}.mission .check{position:absolute;right:10px;top:10px;color:var(--green);font-weight:900}
+.game-area{margin-top:20px;display:grid;grid-template-columns:.75fr 1.25fr;gap:15px}.scene{background:linear-gradient(150deg,#dff1e8,#f5f7d9);border-radius:18px;min-height:290px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.scene .big{font-size:72px;filter:drop-shadow(0 8px 8px #23452b1c)}.scene .tag{font-size:11px;font-weight:800;color:#39775e;letter-spacing:.08em}.scene h3{font-size:23px;margin:8px 0}.scene p{font-size:13px;line-height:1.65;color:#4f6d62;margin:0}.question{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}.question .kicker{font-size:11px;font-weight:800;color:var(--green);letter-spacing:.08em}.question h3{font-size:21px;line-height:1.4;margin:10px 0 16px}.choices{display:grid;gap:9px}.choice{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:var(--ink);line-height:1.5;font-size:14px}.choice:hover{border-color:#7db99a;background:#f0faf4}.choice:disabled{cursor:default;opacity:.9}.choice.good{border-color:#65b78a;background:#e8f7ed}.choice.other{border-color:#e3c77e;background:#fff8e7}.feedback{display:none;margin-top:14px;border-radius:12px;padding:13px;font-size:13px;line-height:1.6;background:#eef7f1}.feedback.show{display:block}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800}.primary{background:var(--green);color:white}.primary:disabled{opacity:.35;cursor:not-allowed}.secondary{background:#edf3ef;color:#3b6253}.hint{font-size:11px;color:var(--muted)}
+.end{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:20px}.end.show{display:block}.end .trophy{font-size:54px}.end h2{font-size:27px;margin:8px}.end p{color:var(--muted);line-height:1.7}.end-score{font-size:38px;color:var(--green);font-weight:900;margin:10px}
+footer{text-align:center;color:#81958d;font-size:11px;padding:24px}
+@media(max-width:720px){.dashboard,.game-area{grid-template-columns:1fr}.map{grid-template-columns:repeat(2,1fr)}.hero{padding-top:24px}.meters{gap:6px}.meter{padding:8px}.scene{min-height:210px}.scene .big{font-size:54px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="topline"><span>PLANET QUEST / SDGs 2030</span><span class="pill">🌍 INTERACTIVE GAME</span></div>
+<h1>내일의 지구를<br>구하라!</h1>
+<p>위기에 빠진 지구를 여행하며 17개의 미션을 해결해 봐. 네 선택 하나하나가 사람과 자연, 미래를 바꿀 수 있어!</p>
+<div class="hero-bottom"><div class="stat"><b>17개</b><span>지구 구출 미션</span></div><div class="stat"><b>3가지</b><span>지속가능성 지표</span></div><div class="stat"><b>나의 선택</b><span>정답보다 중요한 실천</span></div></div>
+</div></header>
+<main>
+<div class="dashboard">
+<section class="panel"><h2>🚀 미션 진행 상황</h2><div class="progress-line"><div class="progress-fill" id="progress"></div></div><div class="progress-meta"><span id="progressText">0 / 17 미션 완료</span><span id="percent">0%</span></div></section>
+<section class="panel"><h2>🌱 지구 상태</h2><div class="meters"><div class="meter"><b id="people">50</b><small>사람들 🤝</small></div><div class="meter"><b id="nature">50</b><small>자연 🌳</small></div><div class="meter"><b id="future">50</b><small>미래 ⚡</small></div></div></section>
+</div>
+<div class="section-head"><h2>🗺️ 세계 미션 지도</h2><span>미션을 순서대로 선택해 봐!</span></div>
+<div class="map" id="map"></div>
+<div class="game-area" id="gameArea">
+<section class="scene"><div><div class="tag" id="sceneTag">MISSION 01 / PEOPLE</div><div class="big" id="sceneEmoji">🏘️</div></div><div><h3 id="sceneTitle">모두가 함께 사는 마을</h3><p id="sceneDesc">첫 번째 미션을 시작해 보자.</p></div></section>
+<section class="question"><div class="kicker" id="goalLabel">SDG 01 · 빈곤 퇴치</div><h3 id="question">마을의 모든 사람이 기본적인 생활을 누리려면 어떤 방법이 좋을까?</h3><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div><div class="actions"><span class="hint" id="hint">선택에 따라 지구 상태가 달라져!</span><button class="btn primary" id="nextBtn" disabled>다음 미션 →</button></div></section>
+</div>
+<section class="end" id="ending"><div class="trophy">🏆</div><h2>지구 구출 작전 완료!</h2><div class="end-score" id="finalScore">0점</div><p id="endText"></p><button class="btn primary" onclick="restart()">다시 도전하기 ↻</button></section>
+</main>
+<footer>PLANET QUEST · 작은 선택이 모여 더 나은 내일을 만듭니다.</footer>
+<script>
+const missions=[
+{n:1,name:"빈곤 퇴치",emoji:"🏘️",region:"함께 사는 마을",tag:"PEOPLE",desc:"마을의 일부 이웃은 식사와 집, 생활에 필요한 도움을 충분히 받지 못하고 있어.",q:"모두가 기본적인 생활을 누리도록 마을이 할 수 있는 일은?",a:["필요한 이웃에게 주거·생활 지원과 일할 기회를 연결한다.","도움이 필요한 사람을 다른 지역으로 보내 버린다.","마을 축제에만 예산을 모두 사용한다."],correct:0,why:"사회 안전망과 공정한 기회는 빈곤을 줄이는 데 도움이 돼.",s:[3,1,2]},
+{n:2,name:"기아 종식",emoji:"🥕",region:"풍요로운 들판",tag:"FOOD",desc:"농장에 작물이 자라고 있지만 수확과 유통 과정에서 음식이 버려지고 있어.",q:"굶주림을 줄이고 지속가능한 농업을 돕는 방법은?",a:["남는 음식을 버리고 생산량만 계속 늘린다.","지역 농가를 지원하고 남는 식품을 필요한 곳에 나눈다.","물과 토양 상태를 확인하지 않고 재배한다."],correct:1,why:"지속가능한 농업과 식품 나눔은 식량 접근성과 자원 효율을 함께 높여.",s:[1,3,2]},
+{n:3,name:"건강과 웰빙",emoji:"🩺",region:"건강한 마을",tag:"HEALTH",desc:"마을 주민들이 건강검진과 운동, 마음 건강을 돌볼 공간을 원하고 있어.",q:"모두의 건강한 삶을 위해 가장 좋은 선택은?",a:["아픈 사람만 돌보고 예방 활동은 하지 않는다.","운동 시설을 일부 사람만 이용하게 한다.","누구나 이용할 수 있는 건강검진과 운동·상담 공간을 만든다."],correct:2,why:"예방 의료와 신체·정신 건강 지원은 모든 연령의 웰빙에 중요해.",s:[3,1,2]},
+{n:4,name:"양질의 교육",emoji:"📚",region:"배움의 섬",tag:"EDUCATION",desc:"섬마을 학생들은 책과 인터넷, 배움의 기회가 부족해.",q:"모든 학생에게 공평한 배움의 기회를 주려면?",a:["도서관과 디지털 학습 공간을 만들고 교육 자료를 나눈다.","성적이 높은 학생에게만 책을 제공한다.","학교 밖 배움은 모두 중단한다."],correct:0,why:"포용적인 교육과 학습 자원 접근은 평생 배움의 기초야.",s:[3,1,2]},
+{n:5,name:"성평등",emoji:"⚖️",region:"기회의 광장",tag:"EQUALITY",desc:"같은 능력을 가진 사람도 성별 때문에 활동과 역할을 제한받고 있어.",q:"성평등한 사회를 만드는 방법은?",a:["성별에 따라 할 수 있는 일을 미리 정한다.","누구나 차별 없이 배우고 일하고 결정에 참여하도록 한다.","특정 성별에게만 리더 기회를 준다."],correct:1,why:"성별과 관계없이 동등한 권리와 기회를 보장해야 해.",s:[3,1,2]},
+{n:6,name:"깨끗한 물과 위생",emoji:"💧",region:"맑은 물의 계곡",tag:"WATER",desc:"계곡의 물이 오염되고 일부 마을에는 깨끗한 식수 시설이 부족해.",q:"안전한 물을 지키기 위한 선택은?",a:["쓰레기를 계곡에 버리지 않고 정수·위생 시설을 확충한다.","물을 더 많이 사용하면 문제가 해결된다.","오염된 물을 그대로 생활용수로 쓴다."],correct:0,why:"깨끗한 식수와 위생 시설, 수자원 관리는 건강과 생태계에 필수야.",s:[2,3,2]},
+{n:7,name:"깨끗한 에너지",emoji:"☀️",region:"햇살 에너지 마을",tag:"ENERGY",desc:"마을은 전기를 안정적으로 사용하고 싶지만 화석연료 사용이 많아.",q:"지속가능한 에너지로 바꾸는 방법은?",a:["에너지 낭비를 늘린다.","태양광·풍력 등 재생에너지를 활용하고 효율을 높인다.","전력 공급을 불안정하게 만든다."],correct:1,why:"재생에너지와 에너지 효율은 깨끗하고 안정적인 에너지 이용을 돕지.",s:[1,3,3]},
+{n:8,name:"양질의 일자리와 경제성장",emoji:"🧑‍🔧",region:"함께 성장하는 도시",tag:"WORK",desc:"새로운 일자리가 생기고 있지만 안전과 공정한 대우가 보장되지 않아.",q:"모두에게 좋은 일자리를 만들려면?",a:["안전 기준을 줄여 생산 속도만 높인다.","일하는 사람의 의견을 듣지 않는다.","안전한 근무환경과 공정한 임금, 직업 교육을 보장한다."],correct:2,why:"양질의 일자리는 안전·권리·공정한 기회를 포함해.",s:[3,1,3]},
+{n:9,name:"산업·혁신·인프라",emoji:"🏗️",region:"미래 기술 기지",tag:"INNOVATION",desc:"도시의 교통과 통신 시설이 낡아 재난이나 일상생활에 취약해.",q:"회복력 있고 지속가능한 기반 시설을 만들려면?",a:["친환경 기술과 모두가 접근할 수 있는 튼튼한 시설에 투자한다.","시설 점검을 중단한다.","일부 지역에만 기술을 집중한다."],correct:0,why:"혁신과 튼튼한 인프라는 지속가능한 산업과 생활의 기반이야.",s:[2,2,3]},
+{n:10,name:"불평등 감소",emoji:"🫶",region:"모두의 다리",tag:"INCLUSION",desc:"장애가 있거나 소득이 적은 주민은 공공시설을 이용하기 어려워.",q:"불평등을 줄이는 도시의 선택은?",a:["이용하기 어려운 사람의 문제로 남겨 둔다.","교통·시설을 누구나 이용할 수 있게 개선하고 차별을 줄인다.","공공서비스 이용 조건을 더 까다롭게 만든다."],correct:1,why:"포용적인 제도와 접근성 개선은 사회 안팎의 불평등을 줄여.",s:[3,1,2]},
+{n:11,name:"지속가능한 도시와 공동체",emoji:"🚲",region:"초록빛 도시",tag:"CITY",desc:"도시는 교통 체증과 대기오염, 녹지 부족 문제를 겪고 있어.",q:"살기 좋은 지속가능한 도시를 만드는 방법은?",a:["자동차 도로만 넓힌다.","공원과 대중교통을 줄인다.","대중교통·자전거길·공원과 안전한 보행로를 늘린다."],correct:2,why:"안전하고 포용적인 주거·교통·녹지 공간은 지속가능한 도시의 핵심이야.",s:[2,3,3]},
+{n:12,name:"책임 있는 소비와 생산",emoji:"♻️",region:"순환 자원 공장",tag:"CONSUMPTION",desc:"쓸 수 있는 물건이 쉽게 버려지고 포장 쓰레기가 늘고 있어.",q:"자원을 아끼는 소비와 생산 방식은?",a:["필요한 만큼 사고 고쳐 쓰고 재사용·재활용한다.","새 물건을 자주 사고 오래된 것은 모두 버린다.","생산 과정의 자원 사용량을 확인하지 않는다."],correct:0,why:"절약·재사용·재활용과 책임 있는 생산은 자원 낭비를 줄여.",s:[2,3,3]},
+{n:13,name:"기후 행동",emoji:"🌦️",region:"기후 대응 연구소",tag:"CLIMATE",desc:"폭염과 집중호우가 잦아져 마을이 기후 변화에 대비해야 해.",q:"기후 위기에 대응하는 가장 좋은 방법은?",a:["기후 위험 정보를 숨긴다.","온실가스를 줄이고 재난 대비 계획을 세운다.","에너지 낭비를 더 늘린다."],correct:1,why:"온실가스 감축과 기후 재난에 대한 적응이 모두 필요해.",s:[2,3,3]},
+{n:14,name:"해양 생태계",emoji:"🐢",region:"푸른 바다",tag:"OCEAN",desc:"바다에 플라스틱 쓰레기가 쌓이고 해양 생물이 위험해지고 있어.",q:"바다 생태계를 보호하려면?",a:["바다에 쓰레기를 버리지 않고 해양 보호구역과 정화 활동을 지원한다.","일회용 플라스틱 사용을 늘린다.","해양 생물의 서식지를 훼손한다."],correct:0,why:"해양 오염을 줄이고 바다 생태계를 지속가능하게 관리해야 해.",s:[2,3,2]},
+{n:15,name:"육상 생태계",emoji:"🌳",region:"생명의 숲",tag:"LAND",desc:"숲이 줄어들고 야생 동물의 서식지가 조각나고 있어.",q:"육지 생태계를 지키는 방법은?",a:["숲을 더 많이 없앤다.","야생 동물을 함부로 포획한다.","숲을 복원하고 생물의 서식지를 보호한다."],correct:2,why:"산림과 생물다양성을 보호하고 훼손된 생태계를 복원해야 해.",s:[2,3,2]},
+{n:16,name:"평화·정의·제도",emoji:"🕊️",region:"평화의 도시",tag:"PEACE",desc:"주민들은 공정한 규칙과 안전한 공동체, 의견을 낼 기회를 원해.",q:"평화롭고 정의로운 사회를 만드는 방법은?",a:["규칙을 일부 사람에게만 다르게 적용한다.","투명한 제도와 공정한 법, 시민 참여를 보장한다.","문제를 제기하는 사람의 의견을 막는다."],correct:1,why:"공정하고 책임 있는 제도와 참여는 평화로운 사회의 기반이야.",s:[3,1,3]},
+{n:17,name:"목표를 위한 파트너십",emoji:"🤝",region:"세계 협력 본부",tag:"PARTNERSHIP",desc:"각 지역이 가진 기술과 자원, 지식을 나누면 더 큰 변화를 만들 수 있어.",q:"17개 목표를 함께 이루기 위한 가장 좋은 방법은?",a:["각 나라와 단체가 서로 협력하고 지식·기술·자원을 나눈다.","문제를 혼자 해결하려고 협력을 거부한다.","성과와 정보를 공유하지 않는다."],correct:0,why:"정부·기업·시민·국가 간 협력은 모든 SDGs를 이루는 중요한 힘이야.",s:[3,2,3]}
+];
+let current=0,done=new Set(),scores={people:50,nature:50,future:50},answered=false;
+const $=id=>document.getElementById(id);
+function renderMap(){ $('map').innerHTML=missions.map((m,i)=>'<button class="mission '+(done.has(i)?'done ':'')+(i===current?'active':'')+'" '+(i>current&&!done.has(i)?'disabled':'')+' onclick="selectMission('+i+')"><span class="num">MISSION '+String(m.n).padStart(2,'0')+'</span><span class="emoji">'+m.emoji+'</span><strong>'+m.name+'</strong>'+(done.has(i)?'<span class="check">✓</span>':'')+'</button>').join('');}
+function selectMission(i){if(i>current&&!done.has(i))return;current=i;renderMission();}
+function renderMission(){const m=missions[current];answered=done.has(current);$('sceneTag').textContent='MISSION '+String(m.n).padStart(2,'0')+' / '+m.tag;$('sceneEmoji').textContent=m.emoji;$('sceneTitle').textContent=m.region;$('sceneDesc').textContent=m.desc;$('goalLabel').textContent='SDG '+String(m.n).padStart(2,'0')+' · '+m.name;$('question').textContent=m.q;$('choices').innerHTML=m.a.map((a,i)=>'<button class="choice" '+(answered?'disabled':'')+' onclick="answer('+i+')" id="choice'+i+'">'+['A','B','C'][i]+'. '+a+'</button>').join('');$('feedback').className='feedback'+(answered?' show':'');$('feedback').textContent=answered?'이 미션은 이미 완료했어. 다음 미션으로 이동해 보자.':'';$('nextBtn').disabled=!answered;$('nextBtn').textContent=current===16?'결과 확인하기 🏆':'다음 미션 →';$('hint').textContent=answered?'완료한 미션이야!':'선택에 따라 지구 상태가 달라져!';renderMap();updateStats();}
+function answer(i){if(answered)return;const m=missions[current],correct=i===m.correct;answered=true;done.add(current);const change=m.s[i];scores.people=Math.min(100,scores.people+(correct?change:1));scores.nature=Math.min(100,scores.nature+(correct?change:1));scores.future=Math.min(100,scores.future+(correct?change:1));if(!correct){scores.people=Math.max(0,scores.people-1);scores.nature=Math.max(0,scores.nature-1);scores.future=Math.max(0,scores.future-1);}
+m.a.forEach((_,k)=>{const b=$('choice'+k);b.disabled=true;if(k===m.correct)b.classList.add('good');else if(k===i)b.classList.add('other');});$('feedback').textContent=(correct?'✨ 훌륭한 선택이야! ':'💡 좋은 시도야! ')+m.why;$('feedback').className='feedback show';$('nextBtn').disabled=false;$('hint').textContent=correct?'지속가능한 선택 +3':'다른 선택도 배움의 기회야!';updateStats();renderMap();}
+function updateStats(){const n=done.size,p=Math.round(n/17*100);$('progress').style.width=p+'%';$('progressText').textContent=n+' / 17 미션 완료';$('percent').textContent=p+'%';$('people').textContent=scores.people;$('nature').textContent=scores.nature;$('future').textContent=scores.future;}
+$('nextBtn').addEventListener('click',()=>{if(!answered)return;if(current===16){finish();return;}current++;renderMission();$('gameArea').scrollIntoView({behavior:'smooth',block:'start'});});
+function finish(){ $('gameArea').style.display='none';$('ending').classList.add('show');const total=scores.people+scores.nature+scores.future;$('finalScore').textContent=total+' / 300';$('endText').textContent=total>=245?'완벽에 가까운 지구 수호자! 사람과 자연, 미래를 함께 생각하는 선택을 했어.':total>=190?'멋진 지속가능성 탐험가! 작은 실천을 더해 지구를 계속 도와줘.':'도전 완료! 정답을 다시 살펴보고 일상에서 실천할 방법을 찾아보자. 모든 변화는 배움에서 시작돼.';$('ending').scrollIntoView({behavior:'smooth'});}
+function restart(){current=0;done=new Set();scores={people:50,nature:50,future:50};$('gameArea').style.display='grid';$('ending').classList.remove('show');renderMission();window.scrollTo({top:0,behavior:'smooth'});}
+renderMission();
+</script>
+</body>
+</html>
